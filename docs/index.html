@@ -1,742 +1,619 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <style>
-        :root {
-            --cream:  #F5F1DC;
-            --blue:   #0046FF;
-            --orange: #FF8040;
-            --ink:    #1A150E;
-            --carbon: #2B2B2B;
-            --white:  #FAFAF5;
-            --faded:  #8A8070;
-            --rule:   rgba(26,21,14,0.09);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, var(--cream) 0%, #ede8d8 100%);
-            color: var(--ink);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        header {
-            background: var(--white);
-            padding: 120px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            min-height: 700px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background:
-                linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-                url("./assets/IMG_9391.jpg") center/cover no-repeat;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -200px;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 70, 255, 0.08) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 8s ease-in-out infinite;
-        }
-
-        header::after {
-            content: '';
-            position: absolute;
-            bottom: -150px;
-            left: -250px;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(255, 128, 64, 0.08) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 10s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(30px); }
-        }
-
-        .header-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            
-        }
-
-        .header-label {
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--orange);
-            margin-bottom: 20px;
-            display: inline-block;
-            padding: 8px 16px;
-            border: 1px solid var(--orange);
-            border-radius: 24px;
-            animation: slideInDown 0.8s ease-out;
-        }
-
-        @keyframes slideInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        header h1 {
-            font-size: 96px;
-            font-weight: 800;
-            color:  #F5F1DC;
-            margin: 30px 0;
-            letter-spacing: -3px;
-            line-height: 1;
-            animation: slideInUp 1s ease-out 0.2s both;
-            position: relative;
-        }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header-title-split {
-            display: block;
-            background: linear-gradient(135deg, var(--ink) 0%, var(--blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .accent-underline {
-            position: relative;
-            display: inline-block;
-            margin: 0 10px;
-        }
-
-        .accent-underline::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: linear-gradient(90deg, var(--orange) 0%, var(--blue) 100%);
-            border-radius: 3px;
-            animation: expandWidth 1s ease-out 0.5s both;
-        }
-
-        @keyframes expandWidth {
-            from {
-                width: 0;
-            }
-            to {
-                width: 100%;
-            }
-        }
-
-        .header-description {
-            font-size: 18px;
-            color: var(--faded);
-            max-width: 600px;
-            margin: 40px auto 0;
-            line-height: 1.8;
-            animation: fadeIn 1s ease-out 0.6s both;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        .header-cta-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 50px;
-            flex-wrap: wrap;
-            animation: fadeIn 1s ease-out 0.8s both;
-        }
-
-        .header-btn {
-            padding: 14px 36px;
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 50px;
-            border: 2px solid;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .header-btn-primary {
-            background: var(--blue);
-            color: var(--white);
-            border-color: var(--blue);
-        }
-
-        .header-btn-primary:hover {
-            background: transparent;
-            color: var(--blue);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(0, 70, 255, 0.2);
-        }
-
-        .header-btn-secondary {
-            background: transparent;
-            color: var(--ink);
-            border-color: var(--ink);
-        }
-
-        .header-btn-secondary:hover {
-            background: var(--ink);
-            color: var(--white);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(26, 21, 14, 0.15);
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        .scroll-mouse {
-            width: 26px;
-            height: 40px;
-            border: 2px solid var(--orange);
-            border-radius: 13px;
-            position: relative;
-        }
-
-        .scroll-mouse::after {
-            content: '';
-            position: absolute;
-            width: 2px;
-            height: 8px;
-            background: var(--orange);
-            border-radius: 1px;
-            left: 50%;
-            transform: translateX(-50%);
-            top: 8px;
-            animation: scroll 2s ease-in-out infinite;
-        }
-
-        @keyframes scroll {
-            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
-            100% { opacity: 0; transform: translateX(-50%) translateY(16px); }
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(10px); }
-        }
-
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 80px 20px;
-        }
-
-        .portfolio-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            /* Base row height for landscape items */
-            auto-rows: 280px;
-            gap: 20px;
-            width: 100%;
-        }
-
-
-        /* Default: landscape (horizontal) items */
-        .portfolio-item {
-            position: relative;
-            overflow: hidden;
-            background: var(--carbon);
-            border-radius: 16px;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(26, 21, 14, 0.08);
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            /* Ensure image fills the container */
-            display: flex;
-            flex-direction: column;
-        }
-
-        .portfolio-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .portfolio-item:hover img {
-            transform: scale(1.08);
-        }
-
-        /* Vertical (portrait) items */
-        .portfolio-item.vertical {
-            /* Make vertical items taller by using a different row span or explicit height */
-            grid-row: span 2;
-        }
-
-        .portfolio-item.vertical img {
-            /* Optional: ensure object-fit works well for portrait */
-            object-fit: cover;
-        }
-
-        .portfolio-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(26, 21, 14, 0.7) 0%, rgba(0, 70, 255, 0.2) 100%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            backdrop-filter: blur(3px);
-        }
-
-        .portfolio-item:hover .portfolio-overlay {
-            opacity: 1;
-        }
-
-        .overlay-text {
-            color: var(--white);
-            font-size: 20px;
-            font-weight: 600;
-            text-align: center;
-            padding: 20px;
-            letter-spacing: 0.5px;
-        }
-
-        .overlay-subtext {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 13px;
-            margin-top: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 300;
-        }
-
-        .portfolio-item.featured {
-            border: 2px solid var(--orange);
-        }
-
-        .portfolio-item.featured::before {
-            content: 'Featured';
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--orange);
-            color: var(--white);
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            z-index: 10;
-            border-radius: 4px;
-        }
-
-        @media (max-width: 1024px) {
-            header {
-                padding: 100px 30px;
-                min-height: 600px;
-            }
-
-            header h1 {
-                font-size: 64px;
-            }
-
-            .header-description {
-                font-size: 16px;
-            }
-
-            .portfolio-gallery {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                auto-rows: 200px;
-                gap: 16px;
-            }
-
-            .portfolio-item:nth-child(10n + 1) {
-                grid-column: span 1;
-            }
-
-            .portfolio-item:nth-child(7) {
-                grid-column: span 1;
-            }
-
-            .portfolio-item:nth-child(18) {
-                grid-column: span 2;
-            }
-
-            .container {
-                padding: 60px 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 80px 20px;
-                min-height: 500px;
-            }
-
-            header h1 {
-                font-size: 48px;
-            }
-
-            .header-label {
-                font-size: 11px;
-            }
-
-            .header-description {
-                font-size: 15px;
-            }
-
-            .header-btn {
-                padding: 12px 28px;
-                font-size: 12px;
-            }
-
-            .portfolio-gallery {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-                auto-rows: 150px;
-                gap: 12px;
-            }
-
-            .portfolio-item:nth-child(10n + 1) {
-                grid-column: span 1;
-            }
-
-            .portfolio-item:nth-child(7) {
-                grid-column: span 1;
-            }
-
-            .portfolio-item:nth-child(18) {
-                grid-column: span 2;
-            }
-
-            .portfolio-item:hover {
-                transform: translateY(-4px);
-            }
-
-            .portfolio-item:hover img {
-                transform: scale(1.05);
-            }
-        }
-
-        @media (max-width: 480px) {
-            header {
-                padding: 60px 16px;
-                min-height: 400px;
-            }
-
-            header h1 {
-                font-size: 36px;
-            }
-
-            .header-description {
-                font-size: 14px;
-            }
-
-            .header-cta-group {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .header-btn {
-                width: 100%;
-            }
-
-            .portfolio-gallery {
-                grid-template-columns: repeat(2, 1fr);
-                auto-rows: 120px;
-                gap: 8px;
-            }
-
-            .portfolio-item:nth-child(10n + 1),
-            .portfolio-item:nth-child(7),
-            .portfolio-item:nth-child(18) {
-                grid-column: span 1;
-            }
-
-            .portfolio-item:hover {
-                transform: translateY(-2px);
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Hatch | Sports Photographer</title>
+  <meta name="description"
+    content="David Hatch – Sports Photographer based in Mexico City. Soccer, tennis, baseball, basketball and American football.">
+  <meta property="og:title" content="David Hatch | Sports Photographer">
+  <meta property="og:image" content="images/IMG_2840.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff;
+      --text: #111;
+      --muted: #8a8a8a;
+      --line: #e8e8e8;
+      --slot: #f4f4f4
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .f {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    header {
+      text-align: center;
+      padding: 56px 20px 36px
+    }
+
+    .logo {
+      display: inline-block;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      margin-right: -.32em
+    }
+
+    .role {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    nav {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 26px
+    }
+
+    nav a,
+    nav label {
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      user-select: none
+    }
+
+    nav a:hover,
+    nav label:hover {
+      color: var(--text)
+    }
+
+    .sep {
+      width: 1px;
+      background: var(--line)
+    }
+
+    main {
+      padding: 0 clamp(8px, 2.5vw, 36px)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: clamp(150px, 21vw, 330px);
+      grid-auto-flow: dense;
+      gap: 6px
+    }
+
+    .item {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: var(--slot)
+    }
+
+    .item.tall {
+      grid-row: span 2
+    }
+
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity .3s
+    }
+
+    .item:hover img {
+      opacity: .88
+    }
+
+    .slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c4c4c4;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase
+    }
+
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 56px 64px 24px
+    }
+
+    .lb:target {
+      display: flex
+    }
+
+    .lb img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain
+    }
+
+    .lb p {
+      margin-top: 16px;
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .lb .x {
+      position: absolute;
+      inset: 0;
+      z-index: -1
+    }
+
+    .lb .close {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      font-size: 11px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .lb .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      font-weight: 300;
+      padding: 16px;
+      color: #b5b5b5
+    }
+
+    .lb .prev {
+      left: 8px
+    }
+
+    .lb .next {
+      right: 8px
+    }
+
+    .lb .nav:hover,
+    .lb .close:hover {
+      color: var(--text)
+    }
+
+    .about {
+      max-width: 560px;
+      margin: 110px auto 0;
+      padding: 0 20px;
+      text-align: center
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    .about p {
+      color: #444;
+      font-size: 15px;
+      line-height: 1.8
+    }
+
+    .about p+p {
+      margin-top: 14px
+    }
+
+    .contact {
+      text-align: center;
+      margin: 96px auto 0;
+      padding: 0 20px
+    }
+
+    .contact a.big {
+      font-size: clamp(18px, 2.4vw, 24px);
+      letter-spacing: .06em;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 2px
+    }
+
+    footer {
+      margin-top: 110px;
+      padding: 30px 20px 40px;
+      border-top: 1px solid var(--line);
+      text-align: center
+    }
+
+    .item.tall{grid-row:span 2}
+
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 14px
+    }
+
+    .social a {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase
+    }
+
+    .social a:hover {
+      color: var(--muted)
+    }
+
+    footer small {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .05em
+    }
+
+    @media(max-width:700px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 34vw;
+        gap: 4px
+      }
+
+      .sep {
+        display: none
+      }
+
+      nav {
+        gap: 8px 18px
+      }
+
+      .lb {
+        padding: 56px 12px 24px
+      }
+
+      .lb .nav {
+        display: none
+      }
+    }
+
+    #f-all:checked~header label[for=f-all] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-soccer:checked~header label[for=f-soccer] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-soccer:checked~main .item:not(.c-soccer) {
+      display: none
+    }
+
+    #f-womens:checked~header label[for=f-womens] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-womens:checked~main .item:not(.c-womens) {
+      display: none
+    }
+
+    #f-tennis:checked~header label[for=f-tennis] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-tennis:checked~main .item:not(.c-tennis) {
+      display: none
+    }
+
+    #f-baseball:checked~header label[for=f-baseball] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-baseball:checked~main .item:not(.c-baseball) {
+      display: none
+    }
+
+    #f-basketball:checked~header label[for=f-basketball] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-basketball:checked~main .item:not(.c-basketball) {
+      display: none
+    }
+
+    #f-football:checked~header label[for=f-football] {
+      color: var(--text);
+      border-bottom-color: var(--text)
+    }
+
+    #f-football:checked~main .item:not(.c-football) {
+      display: none
+    }
+  </style>
 </head>
-<body>
-    <header>
-        <div class="header-content">
-            <div class="header-label">Portfolio</div>
-            <h1><span class="accent-underline"> David Hatch</span> <span class="header-title-split">Sports Photographer</span></h1>
-            <h3><span class="header-title-split">Precision Timing.</span><span class="header-title-split">Powerful imagery.</span></h3>
-        
-            </div>
-            <div class="header-cta-group">
-                <a href="https://www.instagram.com/photronomy_/" target="_blank" class="header-btn header-btn-primary">View My Work</a>
-                <a href="https://www.matchmedia.agency/" target="_blank" class="header-btn header-btn-primary">Get in Touch</a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-mouse"></div>
-        </div>
-    </header>
 
-    <div class="container">
-        <div class="portfolio-gallery">
-            <div class="portfolio-item">
-                <img src="./assets/IMG_7025.jpg" alt="Featured Project">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Soccer Team</div>
-                    <div class="overlay-subtext">Professional Soccer</div>
-                </div>
-            </div>
+<body id="top">
+  <input class="f" type="radio" name="f" id="f-all" checked><input class="f" type="radio" name="f" id="f-soccer"><input
+    class="f" type="radio" name="f" id="f-womens"><input class="f" type="radio" name="f" id="f-tennis"><input class="f"
+    type="radio" name="f" id="f-baseball"><input class="f" type="radio" name="f" id="f-basketball"><input class="f"
+    type="radio" name="f" id="f-football">
+  <header>
+    <a class="logo" href="#top">David Hatch</a>
+    <div class="role">Sports Photographer &nbsp;|&nbsp; Mexico City</div>
+    <nav><label for="f-all">All</label><label for="f-soccer">Soccer</label><label for="f-womens">Women&#x27;s
+        Soccer</label><label for="f-tennis">Tennis</label><label for="f-baseball">Baseball</label><label
+        for="f-basketball">Basketball</label><label for="f-football">American Football</label><span
+        class="sep"></span><a href="#about">About</a><a href="#contact">Connect</a></nav>
+  </header>
 
-            <div class="portfolio-item">
-                <img src="./assets/IMG_2841.jpg" alt="Project 1">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Soccer Team</div>
-                    <div class="overlay-subtext">Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_2688.jpg" alt="Project 2">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Soccer Team</div>
-                    <div class="overlay-subtext">Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_0105.jpg" alt="Project 3">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">NBA G-League</div>
-                    <div class="overlay-subtext">Basketball</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_1152.jpg" alt="Project 4">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Women's Liga MX</div>
-                    <div class="overlay-subtext">Women's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_9284.jpg" alt="Project 5">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Men's Liga MX</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_0491.jpg" alt="Project 6">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Baseball League</div>
-                    <div class="overlay-subtext">Baseball</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_2649.jpg" alt="Project 7">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Soccer Team</div>
-                    <div class="overlay-subtext">Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/0C7A5037.jpg" alt="Project 8">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican ATP 500</div>
-                    <div class="overlay-subtext">Professional Tennis</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_3845.jpg" alt="Project 9">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Baseball League</div>
-                    <div class="overlay-subtext">Baseball</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_4189.jpg" alt="Project 10">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Women's Liga MX</div>
-                    <div class="overlay-subtext">Women's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_5226.jpg" alt="Project 11">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Men's Liga MX</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_5975.jpg" alt="Project 12">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Concachampions</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_0031.jpg" alt="Project 13">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">ONEFA Finals</div>
-                    <div class="overlay-subtext">College Football</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_2834-2.jpg" alt="Project 14">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">ONEFA Semifinal</div>
-                    <div class="overlay-subtext">College Football</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_3046.jpg" alt="Project 15">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Women's Liga MX</div>
-                    <div class="overlay-subtext">Women's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_0048.jpg" alt="Project 16">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Men's Liga MX</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_5139.jpg" alt="Project 17">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican ATP 500</div>
-                    <div class="overlay-subtext">Professional Tennis</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_6864.jpg" alt="Project 18">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Soccer Team</div>
-                    <div class="overlay-subtext">Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_5893.jpg" alt="Project 19">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Concachampions</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item">
-                <img src="./assets/IMG_9391.jpg" alt="Project 20">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Men's Liga MX</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_9162.jpg" alt="Project 21">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Men's Liga MX</div>
-                    <div class="overlay-subtext">Men's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_9977.jpg" alt="Project 22">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">NBA G-League</div>
-                    <div class="overlay-subtext">Basketball</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_0634.jpg" alt="Project 23">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Mexican Softball League</div>
-                    <div class="overlay-subtext">Softball</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_1675.jpg" alt="Project 24">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Women's Liga MX</div>
-                    <div class="overlay-subtext">Women's Professional Soccer</div>
-                </div>
-            </div>
-
-            <div class="portfolio-item vertical">
-                <img src="./assets/IMG_6712.jpg" alt="Project 25">
-                <div class="portfolio-overlay">
-                    <div class="overlay-text">Women's Liga MX</div>
-                    <div class="overlay-subtext">Women's Professional Soccer</div>
-                </div>
-            </div>
-        </div>
+  <main id="work">
+    <div class="grid">
+      <a class="item c-soccer" href="#p1" title="Mexican National Team – Mexico vs. Panama"><img
+          src="portfolio_2026/soccer2.jpg" alt="Mexican National Team – Mexico vs. Panama" loading="lazy"></a>
+      <a class="item c-soccer" href="#p2" title="Mexican National Team – Goal celebration"><img
+          src="portfolio_2026/soccer3.jpg" alt="Mexican National Team – Goal celebration" loading="lazy"></a>
+      <a class="item c-soccer" href="#p3" title="Mexican National Team – Professional Soccer"><img
+          src="portfolio_2026/soccer1.jpg" alt="Mexican National Team – Professional Soccer" loading="lazy"></a>
+      <a class="item c-soccer" href="#p4" title="Mexican National Team – Mexico vs Australia"><img
+          src="portfolio_2026/soccer4.jpg" alt="Mexican National Team – Mexico vs Australia" loading="lazy"></a>
+      <a class="item c-soccer tall" href="#p13" title="MLS – Lewandowski"><img src="portfolio_2026/soccer6.jpg"
+          alt="MLS – Lewandowski" loading="lazy"></a>
+      <a class="item c-tennis tall" href="#p5" title="Mexican ATP 500 – Acapulco"><img src="portfolio_2026/tennis1.jpg"
+          alt="Mexican ATP 500 – Acapulco" loading="lazy"></a>
+      <a class="item c-tennis tall" href="#p6" title="Mexican ATP 500 – Championship point"><img src="portfolio_2026/tennis2.jpg"
+          alt="Mexican ATP 500 – Championship point" loading="lazy"></a> 
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – FC Juárez celebration"><img
+          src="portfolio_2026/soccer_fem2.jpg" alt="Women&#x27;s Liga MX – FC Juárez celebration" loading="lazy"></a>
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – Charlyn celebration"><img
+          src="portfolio_2026/soccer_fem1.jpg" alt="Women&#x27;s Liga MX – Charlyn celebration" loading="lazy"></a>
+      <a class="item c-womens tall" href="#p19" title="Women&#x27;s Liga MX – Atlante vs Pumas"><img
+          src="portfolio_2026/soccer_fem6.jpg" alt="Women&#x27;s Liga MX – Atlante vs Pumas" loading="lazy"></a>
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – Chinchilla in motion"><img
+          src="portfolio_2026/soccer_fem8.jpg" alt="Women&#x27;s Liga MX – Chinchilla in motion" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Borregos"><img src="portfolio_2026/onefa1.jpg"
+          alt="ONEFA – Borregos" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Autenticos"><img src="portfolio_2026/onefa6.jpg"
+          alt="ONEFA – Autenticos" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Linces in motion"><img src="portfolio_2026/onefa4.jpg"
+          alt="ONEFA – Linces in motion" loading="lazy"></a>
+      <a class="item c-other" href="#p16" title="Chicago Marathon"><img src="portfolio_2026/other.jpg"
+          alt="Chicago Marathon" loading="lazy"></a>  
+      <a class="item c-baseball" href="#p11" title="Mexican Baseball League – Pitcher in motion"><img
+          src="portfolio_2026/beisball1.jpg" alt="Mexican Baseball League – Pitcher in motion" loading="lazy"></a>  
+      <a class="item c-basketball" href="#p15" title="Mexican Pro Basketball – Professional Basketball"><img
+          src="portfolio_2026/basketball2.jpg" alt="Mexican Pro Basketball – Professional Basketball" loading="lazy"></a>    
+      <a class="item c-soccer" href="#p10" title="Men&#x27;s Liga MX – Pumas vs. Juárez"><img src="portfolio_2026/soccer5.jpg"
+          alt="Men&#x27;s Liga MX – Pumas vs. Juárez" loading="lazy"></a>
+      <a class="item c-soccer" href="#p14" title="Mexican Pro Soccer – Atlante, in the rain"><img
+          src="portfolio_2026/soccer8.jpg" alt="Mexican Pro Soccer – Atlante, in the rain" loading="lazy"></a>
+      <a class="item c-soccer tall" href="#p13" title="Mexican Pro Soccer – Detail"><img src="portfolio_2026/soccer13.jpg"
+        alt="Mexican Pro Soccer – Detail" loading="lazy"></a>
+      <a class="item c-tennis tall" href="#p7" title="Mexican ATP 500 – Acapulco"><img src="portfolio_2026/tennis3.jpg"
+        alt="Mexican ATP 500 – Acapulco" loading="lazy"></a>
+      <a class="item c-tennis" href="#p8" title="Mexican ATP 500 – Acapulco"><img src="portfolio_2026/tennis4.jpg"
+        alt="Mexican ATP 500 – Acapulco" loading="lazy"></a>
+      <a class="item c-tennis tall" href="#p9" title="Mexican ATP 500 – Acapulco"><img src="portfolio_2026/tennis5.jpg"
+        alt="Mexican ATP 500 – Acapulco" loading="lazy"></a>  
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – Ribeiro"><img
+        src="portfolio_2026/soccer_fem9.jpg" alt="Women&#x27;s Liga MX – Ribeiro" loading="lazy"></a>      
+      <a class="item c-womens" href="#p20" title="Women&#x27;s Liga MX – Club León"><img src="portfolio_2026/soccer_fem10.jpg"
+        alt="Women&#x27;s Liga MX – Club León" loading="lazy"></a>  
+      <a class="item c-womens tall" href="#p19" title="Women&#x27;s Liga MX – Amaznonas 2"><img
+        src="portfolio_2026/soccer_fem7.jpg" alt="Women&#x27;s Liga MX – Amazonas 2" loading="lazy"></a>  
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – Pachuca vs Necaza"><img
+        src="portfolio_2026/soccer_fem4.jpg" alt="Women&#x27;s Liga MX – Pachuca Necaza" loading="lazy"></a>
+      <a class="item c-football" href="#p17" title="ONEFA – Borregos"><img src="portfolio_2026/onefa2.jpg"
+        alt="ONEFA – Borregos" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Linces"><img src="portfolio_2026/onefa3.jpg"
+        alt="ONEFA – Linces" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Leones"><img src="portfolio_2026/onefa5.jpg"
+        alt="ONEFA – Leones" loading="lazy"></a>
+      <a class="item c-football" href="#p16" title="ONEFA – Linces TD"><img src="portfolio_2026/onefa7.jpg"
+        alt="ONEFA – Linces TD" loading="lazy"></a>  
+      <a class="item c-basketball" href="#p15" title="Mexican Pro Basketball – Professional Basketball"><img
+        src="portfolio_2026/basketball1.jpg" alt="Mexican Pro Basketball – Professional Basketball" loading="lazy"></a>  
+      <a class="item c-soccer" href="#p13" title="Mexican Pro Soccer – Atlante vs Monterrey"><img src="portfolio_2026/soccer7.jpg"
+        alt="Mexican Pro Soccer – Atlante vs Monterrey" loading="lazy"></a>  
+      <a class="item c-soccer" href="#p12" title="Mexican Pro Soccer – Atlante"><img src="portfolio_2026/soccer9.jpg"
+        alt="Mexican Pro Soccer – Atlante" loading="lazy"></a>  
+      <a class="item c-soccer tall" href="#p13" title="Mexican Pro Soccer – Atlante vs Pumas"><img src="portfolio_2026/soccer10.jpg"
+        alt="Mexican Pro Soccer – Atlante vs Pumas" loading="lazy"></a>  
+      <a class="item c-womens tall" href="#p19" title="Women&#x27;s Liga MX – Amazonas 1"><img
+        src="portfolio_2026/soccer_fem3.jpg" alt="Women&#x27;s Liga MX – Amazonas 1" loading="lazy"></a>
+      <a class="item c-womens" href="#p18" title="Women&#x27;s Soccer – Atlante vs. FC Juárez"><img
+        src="portfolio_2026/soccer_fem5.jpg" alt="Women&#x27;s Soccer – Atlante vs. FC Juárez" loading="lazy"></a>  
+      <a class="item c-womens tall" href="#p19" title="Women&#x27;s Liga MX – Atlante vs Qro"><img
+        src="portfolio_2026/soccer_fem11.jpg" alt="Women&#x27;s Liga MX – Atlante vs Qro" loading="lazy"></a>  
+      <a class="item c-womens" href="#p19" title="Women&#x27;s Liga MX – Chincilla"><img
+        src="portfolio_2026/soccer_fem12.jpg" alt="Women&#x27;s Liga MX – Chinchilla" loading="lazy"></a>  
+      <a class="item c-soccer" href="#p13" title="Mexican Pro Soccer – Atlante"><img src="portfolio_2026/soccer12.jpg"
+          alt="Mexican Pro Soccer – Atlante" loading="lazy"></a>
+      <a class="item c-soccer" href="#p13" title="Mexican Pro Soccer – Pachuca vs Cruz Azul"><img src="portfolio_2026/soccer11.jpg"
+          alt="Mexican Pro Soccer – Pachuca vs Cruz Azul" loading="lazy"></a>
+      
     </div>
+  </main>
+
+  <section id="about" class="about">
+    <div class="label">About</div>
+    <p>Precision timing. Powerful imagery.</p>
+    <p>I'm David Hatch, a sports photographer based in Mexico City, covering the Mexican National Team, Liga MX and Liga
+      MX Femenil, the ATP 500 in Acapulco, the Mexican Baseball League, professional basketball and ONEFA college
+      football.</p>
+    <p>Available for clubs, leagues, agencies and editorial assignments.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="label">Connect</div>
+    <a class="big" href="https://matchmedia.agency" target="_blank" rel="noopener">Book through Match Media</a>
+  </section>
+
+  <footer>
+    <div class="social">
+      <a href="https://www.instagram.com/photronomy_/" target="_blank" rel="noopener">Instagram @photronomy_</a>
+      <a href="https://matchmedia.agency" target="_blank" rel="noopener">Match Media</a>
+    </div>
+    <small>© David Hatch. All photographs protected by copyright.</small>
+  </footer>
+
+  <div class="lb" id="p1"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p20" aria-label="Previous">&#8592;</a><img src="images/IMG_2840.jpg"
+      alt="Mexican National Team – Mexico vs. Panama" loading="lazy">
+    <p>Mexican National Team &nbsp;/&nbsp; Mexico vs. Panama &nbsp;/&nbsp; 01–20</p><a class="nav next" href="#p2"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p2"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p1" aria-label="Previous">&#8592;</a><img src="images/IMG_2884.jpg"
+      alt="Mexican National Team – Goal celebration" loading="lazy">
+    <p>Mexican National Team &nbsp;/&nbsp; Goal celebration &nbsp;/&nbsp; 02–20</p><a class="nav next" href="#p3"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p3"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p2" aria-label="Previous">&#8592;</a><img src="images/_MG_7049.jpg"
+      alt="Mexican National Team – Professional Soccer" loading="lazy">
+    <p>Mexican National Team &nbsp;/&nbsp; Professional Soccer &nbsp;/&nbsp; 03–20</p><a class="nav next" href="#p4"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p4"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p3" aria-label="Previous">&#8592;</a><img src="images/_MG_6763.jpg"
+      alt="Mexican National Team – Pre-match warm-up" loading="lazy">
+    <p>Mexican National Team &nbsp;/&nbsp; Pre-match warm-up &nbsp;/&nbsp; 04–20</p><a class="nav next" href="#p5"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p5"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p4" aria-label="Previous">&#8592;</a><img src="images/IMG_2416.jpg"
+      alt="Mexican ATP 500 – Acapulco" loading="lazy">
+    <p>Mexican ATP 500 &nbsp;/&nbsp; Acapulco &nbsp;/&nbsp; 05–20</p><a class="nav next" href="#p6"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p6"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p5" aria-label="Previous">&#8592;</a><img src="images/0C7A3582.jpg"
+      alt="Mexican ATP 500 – Championship point" loading="lazy">
+    <p>Mexican ATP 500 &nbsp;/&nbsp; Championship point &nbsp;/&nbsp; 06–20</p><a class="nav next" href="#p7"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p7"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p6" aria-label="Previous">&#8592;</a><img src="images/IMG_5132.jpg"
+      alt="Mexican ATP 500 – Acapulco" loading="lazy">
+    <p>Mexican ATP 500 &nbsp;/&nbsp; Acapulco &nbsp;/&nbsp; 07–20</p><a class="nav next" href="#p8"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p8"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p7" aria-label="Previous">&#8592;</a><img src="images/0C7A4751.jpg"
+      alt="Mexican ATP 500 – Acapulco" loading="lazy">
+    <p>Mexican ATP 500 &nbsp;/&nbsp; Acapulco &nbsp;/&nbsp; 08–20</p><a class="nav next" href="#p9"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p9"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p8" aria-label="Previous">&#8592;</a><img src="images/0C7A4794.jpg"
+      alt="Mexican ATP 500 – Acapulco" loading="lazy">
+    <p>Mexican ATP 500 &nbsp;/&nbsp; Acapulco &nbsp;/&nbsp; 09–20</p><a class="nav next" href="#p10"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p10"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p9" aria-label="Previous">&#8592;</a><img src="images/_MG_9392.jpg"
+      alt="Men&#x27;s Liga MX – Pumas vs. Juárez" loading="lazy">
+    <p>Men&#x27;s Liga MX &nbsp;/&nbsp; Pumas vs. Juárez &nbsp;/&nbsp; 10–20</p><a class="nav next" href="#p11"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p11"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p10" aria-label="Previous">&#8592;</a><img src="images/_MG_3845.jpg"
+      alt="Mexican Baseball League – Pitcher in motion" loading="lazy">
+    <p>Mexican Baseball League &nbsp;/&nbsp; Pitcher in motion &nbsp;/&nbsp; 11–20</p><a class="nav next" href="#p12"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p12"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p11" aria-label="Previous">&#8592;</a><img src="images/016A5753.jpg"
+      alt="Mexican Pro Soccer – Atlante" loading="lazy">
+    <p>Mexican Pro Soccer &nbsp;/&nbsp; Atlante &nbsp;/&nbsp; 12–20</p><a class="nav next" href="#p13"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p13"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p12" aria-label="Previous">&#8592;</a><img src="images/016A5830.jpg"
+      alt="Mexican Pro Soccer – Atlante" loading="lazy">
+    <p>Mexican Pro Soccer &nbsp;/&nbsp; Atlante &nbsp;/&nbsp; 13–20</p><a class="nav next" href="#p14"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p14"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p13" aria-label="Previous">&#8592;</a><img src="images/_MG_7058.jpg"
+      alt="Mexican Pro Soccer – Atlante, in the rain" loading="lazy">
+    <p>Mexican Pro Soccer &nbsp;/&nbsp; Atlante, in the rain &nbsp;/&nbsp; 14–20</p><a class="nav next" href="#p15"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p15"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p14" aria-label="Previous">&#8592;</a><img src="images/_MG_8658.jpg"
+      alt="Mexican Pro Basketball – Professional Basketball" loading="lazy">
+    <p>Mexican Pro Basketball &nbsp;/&nbsp; Professional Basketball &nbsp;/&nbsp; 15–20</p><a class="nav next"
+      href="#p16" aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p16"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p15" aria-label="Previous">&#8592;</a><img src="images/_MG_9431.jpg"
+      alt="ONEFA – Borregos" loading="lazy">
+    <p>ONEFA &nbsp;/&nbsp; Borregos &nbsp;/&nbsp; 16–20</p><a class="nav next" href="#p17" aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p17"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p16" aria-label="Previous">&#8592;</a><img src="images/_MG_9987.jpg"
+      alt="ONEFA – Borregos" loading="lazy">
+    <p>ONEFA &nbsp;/&nbsp; Borregos &nbsp;/&nbsp; 17–20</p><a class="nav next" href="#p18" aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p18"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p17" aria-label="Previous">&#8592;</a><img src="images/_MG_2040.jpg"
+      alt="Women&#x27;s Soccer – Atlante vs. FC Juárez" loading="lazy">
+    <p>Women&#x27;s Soccer &nbsp;/&nbsp; Atlante vs. FC Juárez &nbsp;/&nbsp; 18–20</p><a class="nav next" href="#p19"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p19"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p18" aria-label="Previous">&#8592;</a><img src="images/_MG_2138.jpg"
+      alt="Women&#x27;s Liga MX – FC Juárez celebration" loading="lazy">
+    <p>Women&#x27;s Liga MX &nbsp;/&nbsp; FC Juárez celebration &nbsp;/&nbsp; 19–20</p><a class="nav next" href="#p20"
+      aria-label="Next">&#8594;</a>
+  </div>
+  <div class="lb" id="p20"><a class="x" href="#work" aria-label="Close"></a><a class="close" href="#work">Close</a><a
+      class="nav prev" href="#p19" aria-label="Previous">&#8592;</a><img src="images/_MG_8519.jpg"
+      alt="Women&#x27;s Liga MX – Club León" loading="lazy">
+    <p>Women&#x27;s Liga MX &nbsp;/&nbsp; Club León &nbsp;/&nbsp; 20–20</p><a class="nav next" href="#p1"
+      aria-label="Next">&#8594;</a>
+  </div>
 </body>
+
 </html>
